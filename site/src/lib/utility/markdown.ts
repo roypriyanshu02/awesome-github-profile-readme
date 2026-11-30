@@ -7,9 +7,6 @@ export interface MarkdownLinkPart {
 
 export interface MarkdownHeaderInfo {
 	title: string;
-	desc: string;
-	tip: string;
-	intro: string;
 	intros: string[];
 }
 
@@ -41,11 +38,9 @@ export const renderMarkdownLinks = (text?: string): MarkdownLinkPart[] => {
 };
 
 export const parseMarkdownHeader = (headerText?: string): MarkdownHeaderInfo => {
-	if (!headerText) return { title: 'Awesome GitHub Profile README', desc: '', tip: '', intro: '', intros: [] };
+	if (!headerText) return { title: 'Awesome GitHub Profile README', intros: [] };
 	const lines = headerText.split('\n');
 	let title = 'Awesome GitHub Profile README';
-	let desc = '';
-	let tip = '';
 	const intros: string[] = [];
 
 	for (const line of lines) {
@@ -53,11 +48,6 @@ export const parseMarkdownHeader = (headerText?: string): MarkdownHeaderInfo => 
 		if (trimmed.startsWith('<h1') || trimmed.startsWith('# ')) {
 			const m = trimmed.match(/#\s+(.+)$/) || trimmed.match(/>([^<]+)<\/h1>/);
 			if (m) title = m[1].trim();
-		} else if (trimmed.includes('Get inspired')) {
-			const m = trimmed.match(/<em>(.*?)<\/em>/);
-			desc = m ? m[1].trim() : trimmed;
-		} else if (trimmed.startsWith('Remember to give')) {
-			tip = trimmed;
 		} else if (
 			trimmed &&
 			!trimmed.startsWith('<') &&
@@ -69,7 +59,7 @@ export const parseMarkdownHeader = (headerText?: string): MarkdownHeaderInfo => 
 			intros.push(trimmed);
 		}
 	}
-	return { title, desc, tip, intro: intros[0] || '', intros };
+	return { title, intros };
 };
 
 export const parseMarkdownList = (markdownText?: string): MarkdownListItem[] => {

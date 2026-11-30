@@ -8,16 +8,8 @@ export const load = async () => {
 		const fileContents = await readFile(filePath, 'utf-8');
 		const result = JSON.parse(fileContents);
 
-		// Read the contents of stars.json file
-		let starsMap: Record<string, number> = {};
-		try {
-			const starsPath = join(process.cwd(), 'static', 'stars.json');
-			const starsContents = await readFile(starsPath, 'utf-8');
-			starsMap = JSON.parse(starsContents);
-		} catch (e) {
-			const msg = e instanceof Error ? e.message : String(e);
-			console.warn('⚠ Could not read static/stars.json, fallback to 0 stars:', msg);
-		}
+		// Read star counts from README.json (keyed by lowercase username)
+		const starsMap: Record<string, number> = result.starsMap ?? {};
 
 		// Extract relevant information from README.json
 		const sections = result.contents?.children ?? [];
@@ -32,13 +24,13 @@ export const load = async () => {
 			if (section.tag === 'h4') {
 				const categoryName = section.children[1]?.value;
 				const profilesForCategory = sections[i + 1]?.children
-					?.map((profile) => {
+					?.map((profile: any) => {
 						const username = profile?.children?.[0]?.children?.[0]?.value;
 						if (!username) return null;
 						return {
 							username,
 							category: categoryName,
-							starCount: starsMap[username] ?? 0
+							starCount: starsMap[username.toLowerCase()] ?? 0
 						};
 					})
 					.filter(Boolean);

@@ -1,33 +1,33 @@
 <script>
-	import { onMount } from 'svelte';
-	import { scale, fade } from 'svelte/transition';
+	import { onMount, tick } from 'svelte';
+	import { scale } from 'svelte/transition';
 	import { flip } from 'svelte/animate';
 	import { quintOut } from 'svelte/easing';
-	import Card from '$lib/components/Card.svelte';
-	import CardSection from '$lib/components/CardSection.svelte';
-	import FilterBar from '$lib/components/FilterBar.svelte';
-	import Pencil16 from '$lib/components/icons/Pencil16.svelte';
-	import Search16 from '$lib/components/icons/Search16.svelte';
-	import RepoForked16 from '$lib/components/icons/RepoForked16.svelte';
+	import Card from '#lib/components/Card.svelte';
+	import CardSection from '#lib/components/CardSection.svelte';
+	import FilterBar from '#lib/components/FilterBar.svelte';
+	import Pencil16 from '#lib/components/icons/Pencil16.svelte';
+	import Search16 from '#lib/components/icons/Search16.svelte';
+	import RepoForked16 from '#lib/components/icons/RepoForked16.svelte';
 	import { marked } from 'marked';
 	import {
 		renderMarkdownLinks,
 		parseMarkdownHeader,
 		parseMarkdownList
-	} from '$lib/utility/markdown';
+	} from '#lib/utility/markdown';
 
 	export let data;
 
 	const renderer = {
 		link({ href, title, text }) {
-			if (href.includes('CONTRIBUTING.md')) {
-				return `<a href="#contributing" class="tab-switch-link" data-tab="contributing"${title ? ` title="${title}"` : ''}>${text}</a>`;
+			if (href.includes('CONTRIBUTING.md') && !href.startsWith('http')) {
+				return `<a href="#contribute" class="tab-switch-link" data-tab="contributing"${title ? ` title="${title}"` : ''}>${text}</a>`;
 			}
 			if ((href.includes('LICENSE') || href.includes('license')) && !href.startsWith('http')) {
 				return `<a href="#license" class="tab-switch-link" data-tab="license"${title ? ` title="${title}"` : ''}>${text}</a>`;
 			}
 			if (href.includes('roypriyanshu02.github.io/awesome-github-profile-readme')) {
-				return `<a href="#" class="scroll-link" data-scroll="categories"${title ? ` title="${title}"` : ''}>${text}</a>`;
+				return `<a href="#categories" class="scroll-link" data-scroll="categories"${title ? ` title="${title}"` : ''}>${text}</a>`;
 			}
 			if (!href.startsWith('http') && !href.startsWith('#') && !href.startsWith('mailto:')) {
 				return `<span>${text}</span>`;
@@ -54,25 +54,29 @@
 		? marked.parse(data.readmeContent.license)
 		: '';
 
-	import { base } from '$app/paths';
-
-	const screenshots = import.meta.glob('$lib/screenshots/*.webp', { eager: true, import: 'default' });
+	const screenshots = import.meta.glob('/src/lib/screenshots/*.webp', {
+		eager: true,
+		import: 'default'
+	});
 	const getScreenshotUrl = (username) => {
 		const key = `/src/lib/screenshots/${username.toLowerCase()}.webp`;
-		return screenshots[key] || `${base}/screenshots/${username.toLowerCase()}.webp`;
+		return screenshots[key] || '';
 	};
 
+	const PAGE_SIZE = 36;
 	let selectedCategory = 'All';
 	let searchQuery = '';
 	let activeTab = 'readme';
+	let visibleCount = PAGE_SIZE;
+	let mounted = false;
 
-	const handleGlobalClick = (e) => {
+	const handleGlobalClick = async (e) => {
 		const target = e.target.closest('a');
 		if (target) {
 			const href = target.getAttribute('href') || '';
 			const dataTab = target.getAttribute('data-tab');
 			const dataScroll = target.getAttribute('data-scroll');
-			if (href.includes('CONTRIBUTING.md') || dataTab === 'contributing') {
+			if ((href.includes('CONTRIBUTING.md') && !href.startsWith('http')) || dataTab === 'contributing') {
 				e.preventDefault();
 				e.stopPropagation();
 				activeTab = 'contributing';
@@ -90,6 +94,7 @@
 				e.preventDefault();
 				e.stopPropagation();
 				activeTab = 'readme';
+				await tick();
 				const catElem = document.getElementById('categories');
 				if (catElem) {
 					catElem.scrollIntoView({ behavior: 'smooth' });
@@ -108,13 +113,14 @@
 		if (q) {
 			searchQuery = q;
 		}
+		mounted = true;
 
 		window.addEventListener('click', handleGlobalClick, true);
 		return () => window.removeEventListener('click', handleGlobalClick, true);
 	});
 
 	const syncUrlParams = (cat, q) => {
-		if (typeof window === 'undefined') return;
+		if (!mounted || typeof window === 'undefined') return;
 		const url = new URL(window.location.href);
 		if (cat && cat !== 'All') {
 			url.searchParams.set('category', cat);
@@ -126,23 +132,40 @@
 		} else {
 			url.searchParams.delete('q');
 		}
-		window.history.replaceState({}, '', url.toString());
+		window.history.replaceState(window.history.state, '', url.toString());
 	};
 
 	$: syncUrlParams(selectedCategory, searchQuery);
 
 	$: itemListSchema = JSON.stringify({
 		'@context': 'https://schema.org',
-		'@type': 'ItemList',
-		name: 'Awesome GitHub Profile README Examples',
-		description: 'A curated list of impressive GitHub Profile README examples and templates.',
-		numberOfItems: data.profiles.length,
-		itemListElement: data.profiles.map((p, index) => ({
-			'@type': 'ListItem',
-			position: index + 1,
-			name: `${p.username}'s GitHub Profile README`,
-			url: `https://github.com/${p.username}`
-		}))
+		'@graph': [
+			{
+				'@type': 'WebSite',
+				name: 'Awesome GitHub Profile README',
+				url: 'https://roypriyanshu02.github.io/awesome-github-profile-readme/',
+				description:
+					'Curated showcase of 470+ GitHub Profile README examples, templates, generators, badges, and stats cards across 12 design styles.'
+			},
+			{
+				'@type': 'CollectionPage',
+				name: 'Awesome GitHub Profile README Gallery',
+				url: 'https://roypriyanshu02.github.io/awesome-github-profile-readme/',
+				mainEntity: {
+					'@type': 'ItemList',
+					name: 'Awesome GitHub Profile README Examples',
+					description:
+						'A curated list of impressive GitHub Profile README examples and templates.',
+					numberOfItems: data.profiles.length,
+					itemListElement: data.profiles.map((p, index) => ({
+						'@type': 'ListItem',
+						position: index + 1,
+						name: `${p.username}'s GitHub Profile README`,
+						url: `https://github.com/${p.username}`
+					}))
+				}
+			}
+		]
 	});
 
 	$: headerInfo = parseMarkdownHeader(data.readmeContent?.header);
@@ -174,6 +197,12 @@
 		}
 		return list;
 	})();
+
+	const resetPagination = (_cat, _q) => {
+		visibleCount = PAGE_SIZE;
+	};
+	$: resetPagination(selectedCategory, searchQuery);
+	$: visibleProfiles = filteredProfiles.slice(0, visibleCount);
 
 	const updateFilteredData = (category) => {
 		selectedCategory = category;
@@ -247,23 +276,6 @@
 				<span class="markdown-hash">#</span>
 				{headerInfo.title}
 			</h1>
-			<p class="markdown-desc">
-				{#each renderMarkdownLinks(headerInfo.desc) as part}
-					{#if part.type === 'text'}
-						{part.content}
-					{:else if part.type === 'link'}
-						{#if part.href.includes('CONTRIBUTING.md')}
-							<a href="#contributing" data-tab="contributing">{part.text}</a>
-						{:else if (part.href.includes('LICENSE') || part.href.includes('license')) && !part.href.startsWith('http')}
-							<a href="#license" data-tab="license">{part.text}</a>
-						{:else if part.href.includes('roypriyanshu02.github.io/awesome-github-profile-readme')}
-							<a href="#" data-scroll="categories">{part.text}</a>
-						{:else}
-							<a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>
-						{/if}
-					{/if}
-				{/each}
-			</p>
 			{#if headerInfo.intros && headerInfo.intros.length > 0}
 				{#each headerInfo.intros as introParagraph}
 					<p class="markdown-intro">
@@ -272,11 +284,11 @@
 								{part.content}
 							{:else if part.type === 'link'}
 								{#if part.href.includes('CONTRIBUTING.md')}
-									<a href="#contributing" data-tab="contributing">{part.text}</a>
+									<a href="#contribute" data-tab="contributing">{part.text}</a>
 								{:else if (part.href.includes('LICENSE') || part.href.includes('license')) && !part.href.startsWith('http')}
 									<a href="#license" data-tab="license">{part.text}</a>
 								{:else if part.href.includes('roypriyanshu02.github.io/awesome-github-profile-readme')}
-									<a href="#" data-scroll="categories">{part.text}</a>
+									<a href="#categories" data-scroll="categories">{part.text}</a>
 								{:else}
 									<a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>
 								{/if}
@@ -298,7 +310,7 @@
 					src="https://img.shields.io/github/issues-pr/roypriyanshu02/awesome-github-profile-readme?color=8b5cf6&style=for-the-badge"
 					alt="Pull requests"
 				/>
-				<a href="#" data-scroll="categories">
+				<a href="#categories" data-scroll="categories">
 					<img
 						src="https://img.shields.io/badge/showcase-live_gallery-black?style=for-the-badge"
 						alt="Showcase"
@@ -318,7 +330,7 @@
 
 			{#if filteredProfiles.length > 0}
 				<CardSection>
-					{#each filteredProfiles as profile (profile.username)}
+					{#each visibleProfiles as profile (profile.username)}
 						<div
 							transition:scale={{ duration: 250, start: 0.96, easing: quintOut }}
 							animate:flip={{ duration: 350, easing: quintOut }}
@@ -333,6 +345,17 @@
 						</div>
 					{/each}
 				</CardSection>
+				{#if visibleCount < filteredProfiles.length}
+					<div class="load-more-wrapper">
+						<button
+							type="button"
+							class="btn-clear"
+							on:click={() => (visibleCount += PAGE_SIZE)}
+						>
+							Show more ({filteredProfiles.length - visibleCount} remaining)
+						</button>
+					</div>
+				{/if}
 			{:else}
 				<div class="blankslate">
 					<Search16 width={32} height={32} class="blankslate-icon" />
@@ -481,21 +504,26 @@
 </div>
 
 <svelte:head>
-	<meta name="theme-color" content="var(--color-background)" />
+	<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 	<title>Awesome GitHub Profile README</title>
 	<meta
 		name="description"
-		content="Get inspired to make your GitHub Profile stand out! Check out our gallery of Awesome GitHub Profile READMEs and take your profile to the next level."
+		content="Explore 470+ curated GitHub Profile README examples and templates across 12 design styles, plus profile generators, badges, and dynamic stats cards."
+	/>
+	<meta
+		name="keywords"
+		content="github profile readme, awesome github profile readme, github profile examples, github readme templates, github stats card, github profile generator"
 	/>
 	<link rel="canonical" href="https://roypriyanshu02.github.io/awesome-github-profile-readme/" />
 	<meta name="author" content="Contributors" />
 	<meta name="robots" content="index, follow" />
 	<!-- Meta Tags For Open Graph / Facebook -->
-	<meta property="og:type" content="Website" />
-	<meta property="og:title" content="Awesome GitHub Profile README" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Awesome GitHub Profile README — 470+ Curated Examples" />
 	<meta
 		property="og:description"
-		content="Get inspired to make your GitHub Profile stand out! Check out our gallery of Awesome GitHub Profile READMEs and take your profile to the next level."
+		content="Explore 470+ curated GitHub Profile README examples and templates across 12 design styles, plus generators, badges, and stats cards."
 	/>
 	<meta
 		property="og:url"
@@ -507,10 +535,10 @@
 	/>
 	<!-- Meta Tags For Twitter -->
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="Awesome GitHub Profile README" />
+	<meta name="twitter:title" content="Awesome GitHub Profile README — 470+ Curated Examples" />
 	<meta
 		name="twitter:description"
-		content="Get inspired to make your GitHub Profile stand out! Check out our gallery of Awesome GitHub Profile READMEs and take your profile to the next level."
+		content="Explore 470+ curated GitHub Profile README examples and templates across 12 design styles, plus generators, badges, and stats cards."
 	/>
 	<meta
 		name="twitter:image"
@@ -658,12 +686,6 @@
 		margin-right: 0.2rem;
 		user-select: none;
 	}
-	.markdown-desc {
-		color: var(--color-text-secondary);
-		font-size: 0.9375rem;
-		line-height: 1.5;
-		margin-bottom: 0.75rem;
-	}
 	.markdown-intro {
 		color: var(--color-text-primary);
 		font-size: 0.9375rem;
@@ -679,17 +701,10 @@
 	.readme-badges img {
 		height: 28px;
 	}
-	.markdown-tip {
-		color: var(--color-text-secondary);
-		font-size: 0.875rem;
+	.load-more-wrapper {
 		display: flex;
-		align-items: center;
-		gap: 0.35rem;
-		margin-bottom: 1.5rem;
-	}
-	.inline-badge {
-		height: 20px;
-		vertical-align: middle;
+		justify-content: center;
+		margin: 0.5rem 0 1.5rem 0;
 	}
 	.readme-dynamic-section {
 		margin-top: 2rem;
