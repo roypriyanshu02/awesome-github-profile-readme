@@ -62,6 +62,14 @@ jobs:
         run: npm run lint
         working-directory: site/
 
+      - name: Type and Svelte check
+        run: npm run check
+        working-directory: site/
+
+      - name: Run unit tests
+        run: npm test
+        working-directory: site/
+
       - name: Build validation
         run: npm run build
         working-directory: site/
