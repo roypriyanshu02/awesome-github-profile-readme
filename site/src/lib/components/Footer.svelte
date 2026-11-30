@@ -2,12 +2,13 @@
 	import GithubIcon from './GithubIcon.svelte';
 
 	export let updateAt;
-	const formattedDate = updateAt
+	$: formattedDate = updateAt
 		? new Date(updateAt)
-				.toLocaleString('default', {
+				.toLocaleDateString('en-US', {
 					day: '2-digit',
 					month: 'short',
-					year: 'numeric'
+					year: 'numeric',
+					timeZone: 'UTC'
 				})
 				.toUpperCase()
 		: '';
@@ -31,7 +32,7 @@
 		<nav class="footer-links">
 			<a
 				class="footer-link"
-				href="https://github.com/roypriyanshu02/awesome-github-profile-readme/blob/main/CONTRIBUTING.md#to-add-remove-or-update-github-profile-readmes-"
+				href="https://github.com/roypriyanshu02/awesome-github-profile-readme/blob/main/CONTRIBUTING.md#profile-entries-add-remove-update"
 				target="_blank"
 				rel="noreferrer"
 			>
@@ -39,7 +40,7 @@
 			</a>
 			<a
 				class="footer-link"
-				href="https://github.com/roypriyanshu02/awesome-github-profile-readme/blob/main/CONTRIBUTING.md#to-fix-a-bug-add-an-improvement-or-new-feature-%EF%B8%8F"
+				href="https://github.com/roypriyanshu02/awesome-github-profile-readme/blob/main/CONTRIBUTING.md#bug-fixes-and-feature-improvements"
 				target="_blank"
 				rel="noreferrer"
 			>
@@ -47,7 +48,7 @@
 			</a>
 			<a
 				class="footer-link"
-				href="https://github.com/roypriyanshu02/awesome-github-profile-readme/blob/main/CONTRIBUTING.md#issues-guidelines-"
+				href="https://github.com/roypriyanshu02/awesome-github-profile-readme/blob/main/CONTRIBUTING.md#issue-guidelines"
 				target="_blank"
 				rel="noreferrer"
 			>

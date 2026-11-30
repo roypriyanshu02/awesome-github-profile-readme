@@ -9,6 +9,7 @@
 	/* GitHub Dark Theme Tokens - High Contrast & Accessible */
 	--color-background: #0d1117;
 	--color-foreground: #161b22;
+	--color-surface-translucent: rgba(110, 118, 129, 0.12);
 	--color-surface-hover: #21262d;
 	--color-border: #30363d;
 	--color-border-hover: #8b949e;
@@ -42,6 +43,7 @@
 		/* GitHub Light Theme Tokens - High Contrast & Accessible */
 		--color-background: #ffffff;
 		--color-foreground: #f6f8fa;
+		--color-surface-translucent: rgba(175, 184, 193, 0.18);
 		--color-surface-hover: #eaeeef;
 		--color-border: #d0d7de;
 		--color-border-hover: #8c959f;

@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import Star16 from './icons/Star16.svelte';
 	import Code16 from './icons/Code16.svelte';
 	import IssueOpened16 from './icons/IssueOpened16.svelte';
@@ -25,7 +26,7 @@
 					repoStats = {
 						...repoStats,
 						stars: data.stargazers_count,
-						open_issues: Math.max(0, (data.open_issues_count ?? repoStats.open_issues)),
+						open_issues: Math.max(0, (data.open_issues_count ?? repoStats.open_issues) - (repoStats.open_prs ?? 0)),
 						forks: data.forks_count ?? repoStats.forks
 					};
 				}
@@ -84,7 +85,7 @@
 	</div>
 
 	<nav class="repo-nav">
-		<a href="/" class="nav-tab active" data-sveltekit-reload>
+		<a href={resolve('/')} class="nav-tab active" data-sveltekit-reload>
 			<Code16 width={16} height={16} class="nav-icon" />
 			<span>Code</span>
 		</a>
