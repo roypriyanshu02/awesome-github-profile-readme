@@ -1,0 +1,29 @@
+# Awesome GitHub Profile README
+
+> A curated showcase of 470+ GitHub Profile README examples, templates, and developer portfolios across 12 design styles, with a searchable live web gallery, automated link checking, and profile README tools.
+
+- Live Gallery: https://roypriyanshu02.github.io/awesome-github-profile-readme/
+- GitHub Repository: https://github.com/roypriyanshu02/awesome-github-profile-readme
+- Raw Profile List & Docs: https://raw.githubusercontent.com/roypriyanshu02/awesome-github-profile-readme/main/README.md
+- Contributing Guide: https://github.com/roypriyanshu02/awesome-github-profile-readme/blob/main/CONTRIBUTING.md
+
+## Categories
+
+- A Little Bit of Everything
+- Animation
+- Badges/Icons
+- Code
+- Descriptive
+- Dynamic
+- Fancy Fonts
+- Game
+- Image
+- Innovative
+- Interactive
+- Minimalistic
+
+## Key Resources Included
+
+- Curated list of 470+ real GitHub Profile README examples with WebP previews
+- Profile README generators, dynamic stats cards, streak widgets, typing SVGs, and badge directories
+- Dual-licensed: MIT (code) and CC BY 4.0 (documentation and curated data)

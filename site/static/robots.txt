@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://roypriyanshu02.github.io/awesome-github-profile-readme/sitemap.xml
