@@ -1,6 +1,6 @@
 # Awesome GitHub Profile README
 
-> A curated showcase of 470+ GitHub Profile README examples, templates, and developer portfolios across 12 design styles, with a searchable live web gallery, automated link checking, and profile README tools.
+> A curated list of 470+ GitHub Profile READMEs across 12 design styles, with a searchable live web gallery, automated link checking, and profile README tools.
 
 - Live Gallery: https://roypriyanshu02.github.io/awesome-github-profile-readme/
 - GitHub Repository: https://github.com/roypriyanshu02/awesome-github-profile-readme

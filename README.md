@@ -1,6 +1,6 @@
 # Awesome GitHub Profile README
 
-Awesome GitHub Profile README (previously Impressive Profile READMEs) is a curated showcase of 470+ GitHub Profile README examples, templates, and developer portfolios. Browse the fast [live web gallery](https://roypriyanshu02.github.io/awesome-github-profile-readme/) categorized across 12 design styles—including minimalistic, animated, dynamic, interactive, game, and code-themed layouts—alongside profile generators, badges, and stats card tools.
+Awesome GitHub Profile README (previously Impressive Profile READMEs) is a curated list of 470+ GitHub Profile READMEs. Browse the [live web gallery](https://roypriyanshu02.github.io/awesome-github-profile-readme/) across 12 design styles, including minimalistic, animated, dynamic, interactive, game, and code layouts, plus profile generators and stats card tools.
 
 It acts as an actively maintained alternative to older lists like [abhisheknaiidu/awesome-github-profile-readme](https://github.com/abhisheknaiidu/awesome-github-profile-readme) and [coderjojo/creative-profile-readme](https://github.com/coderjojo/creative-profile-readme), featuring automated CI link checks and auto-merge workflows for community contributions.
 
