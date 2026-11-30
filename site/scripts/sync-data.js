@@ -1,7 +1,7 @@
 import { existsSync } from 'fs';
 import { setTimeout } from 'timers/promises';
 import { readFile, writeFile, readdir, unlink } from 'fs/promises';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import { dirname, resolve } from 'path';
 import sharp from 'sharp';
 import puppeteer from 'puppeteer';
@@ -86,7 +86,7 @@ async function mapConcurrent(items, limit, fn) {
 }
 
 /** Parse README markdown natively into legacy V3 JSON AST structure & profiles list */
-function parseReadmeMarkdown(markdown) {
+export function parseReadmeMarkdown(markdown) {
 	const children = [];
 	const profilesList = [];
 	const linkItems = [];
@@ -128,37 +128,28 @@ function parseReadmeMarkdown(markdown) {
 		const sectionMatch = trimmed.match(/^##\s+(.+)$/i);
 		if (sectionMatch) {
 			const heading = sectionMatch[1].toLowerCase();
-			if (heading.startsWith('table of content')) {
-				currentSection = 'toc';
-				continue;
-			}
-			if (heading === 'categories') {
-				currentSection = 'categories';
-				continue;
-			}
-			if (heading === 'articles') {
-				flushCategory();
-				currentSection = 'article';
-				continue;
-			}
-			if (heading === 'tools') {
-				currentSection = 'tools';
-				continue;
-			}
-			if (heading.startsWith('featured project')) {
-				currentSection = 'featuredProjects';
-				continue;
-			}
-			if (heading === 'faq' || heading.startsWith('frequently asked question')) {
-				currentSection = 'faq';
-				continue;
-			}
-			if (heading === 'contribute') {
-				currentSection = 'contribute';
-				continue;
-			}
-			if (heading === 'license') {
-				currentSection = 'license';
+			const nextSection = heading.startsWith('table of content')
+				? 'toc'
+				: heading === 'categories'
+					? 'categories'
+					: heading === 'articles'
+						? 'article'
+						: heading === 'tools'
+							? 'tools'
+							: heading.startsWith('featured project')
+								? 'featuredProjects'
+								: heading === 'faq' || heading.startsWith('frequently asked question')
+									? 'faq'
+									: heading === 'contribute'
+										? 'contribute'
+										: heading === 'license'
+											? 'license'
+											: null;
+			if (nextSection) {
+				if (currentSection === 'categories' && nextSection !== 'categories') {
+					flushCategory();
+				}
+				currentSection = nextSection;
 				continue;
 			}
 		}
@@ -309,8 +300,8 @@ async function captureScreenshot(path, userName, isAnimated = false, browserInst
 				}
 			} catch (navError) {
 				if (navError.message.includes('timeout') || navError.message.includes('Navigation')) {
-					log('warn', `Navigation timeout: ${userName} (attempt ${attempt + 1}), retrying with domcontentloaded`);
 					if (attempt < maxRetries) {
+						log('warn', `Navigation timeout: ${userName} (attempt ${attempt + 1}), retrying with domcontentloaded`);
 						await setTimeout(2000);
 						continue;
 					}
@@ -478,7 +469,10 @@ async function fetchRepoStats() {
 	try {
 		const [repoRes, prsRes] = await Promise.all([
 			fetchWithRetry(`https://api.github.com/repos/${repoSlug}`, { headers }),
-			fetchWithRetry(`https://api.github.com/repos/${repoSlug}/pulls?state=open`, { headers })
+			fetchWithRetry(
+				`https://api.github.com/search/issues?q=${encodeURIComponent(`repo:${repoSlug} type:pr state:open`)}&per_page=1`,
+				{ headers }
+			)
 		]);
 
 		if (!repoRes || !repoRes.ok) {
@@ -487,7 +481,7 @@ async function fetchRepoStats() {
 		}
 
 		const repoData = await repoRes.json();
-		const openPrsCount = prsRes && prsRes.ok ? (await prsRes.json()).length : 0;
+		const openPrsCount = prsRes && prsRes.ok ? ((await prsRes.json()).total_count ?? 0) : 0;
 
 		return {
 			stars: repoData.stargazers_count ?? fallbackStats.stars,
@@ -559,9 +553,8 @@ async function syncScreenshots(profilesList, forceRebuild = false) {
 						if (res && res.missingReadme) {
 							failedProfiles.add(profile.toLowerCase());
 							log('warn', `[${processedCount}/${added.length}] Missing README element: ${profile}`);
-						} else if (res && res.stars !== undefined) {
-							existingStars[profile] = res.stars;
-							log('info', `[${processedCount}/${added.length}] Captured: ${profile} (${res.stars} stars)`);
+						} else if (res) {
+							log('info', `[${processedCount}/${added.length}] Captured: ${profile}`);
 						}
 					} catch (err) {
 						processedCount++;
@@ -620,7 +613,7 @@ async function syncScreenshots(profilesList, forceRebuild = false) {
 }
 
 // Pipeline entrypoint
-(async () => {
+async function main() {
 	const startTime = Date.now();
 	const shouldCheckLinks = process.argv.includes('--check-links');
 	const forceRebuild = process.argv.includes('--force-screenshots');
@@ -640,6 +633,8 @@ async function syncScreenshots(profilesList, forceRebuild = false) {
 
 	log('step', '3/4 Sync screenshots');
 	const starsMap = await syncScreenshots(profilesList, forceRebuild);
+	markdown = await readFile(readmePath, 'utf-8');
+	({ jsonAst } = parseReadmeMarkdown(markdown));
 
 	log('step', '4/4 Write data');
 	const repoStats = await fetchRepoStats();
@@ -668,4 +663,8 @@ async function syncScreenshots(profilesList, forceRebuild = false) {
 	await writeFile(resolve(staticDir, 'sitemap.xml'), sitemapContent);
 	const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(2);
 	log('done', `Complete in ${elapsedSec}s`);
-})();
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+	main();
+}
