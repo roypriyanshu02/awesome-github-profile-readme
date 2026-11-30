@@ -1,6 +1,6 @@
 # Awesome GitHub Profile README
 
-Awesome GitHub Profile README (previously Impressive Profile READMEs) is a curated showcase of 180+ developer profile READMEs on GitHub. It comes with a fast [live web gallery](https://roypriyanshu02.github.io/awesome-github-profile-readme/) categorized across 12 design styles, making it easy to find real inspiration to customize your GitHub profile.
+Awesome GitHub Profile README (previously Impressive Profile READMEs) is a curated showcase of 470+ GitHub Profile README examples, templates, and developer portfolios. Browse the fast [live web gallery](https://roypriyanshu02.github.io/awesome-github-profile-readme/) categorized across 12 design styles—including minimalistic, animated, dynamic, interactive, game, and code-themed layouts—alongside profile generators, badges, and stats card tools.
 
 It acts as an actively maintained alternative to older lists like [abhisheknaiidu/awesome-github-profile-readme](https://github.com/abhisheknaiidu/awesome-github-profile-readme) and [coderjojo/creative-profile-readme](https://github.com/coderjojo/creative-profile-readme), featuring automated CI link checks and auto-merge workflows for community contributions.
 
@@ -602,7 +602,7 @@ To build a clean, memorable profile that highlights your work effectively:
 3. **Dynamic Activity Widgets:** Display real-time contribution metrics and language stats using [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats) or showcase contribution streaks with [Streak Stats](https://streak-stats.demolab.com/demo/).
 4. **Featured Projects:** Showcase your top 2–3 active repositories or open-source contributions with short descriptions and direct links rather than long static lists.
 5. **Subtle Motion:** Add dynamic header text using [Readme Typing SVG](https://readme-typing-svg.demolab.com/demo/) or visual contribution animations to bring the layout to life.
-6. **Curated Showcase:** Explore over 180 profile examples in our [Live Showcase Gallery](https://roypriyanshu02.github.io/awesome-github-profile-readme/) to find layout styles matching your work.
+6. **Curated Showcase:** Explore over 470 profile examples in our [Live Showcase Gallery](https://roypriyanshu02.github.io/awesome-github-profile-readme/) to find layout styles matching your work.
 
 ### How do I add my profile README to this list?
 

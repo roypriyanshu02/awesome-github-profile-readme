@@ -36,7 +36,7 @@ Profile pull requests that follow these guidelines pass automated validation and
      - - [aveek-saha](https://github.com/aveek-saha)
        - [caneco](https://github.com/caneco)
      ```
-   - **Update a profile:** Move the entry line under the new category header while maintaining alphabetical order. To update the website preview, delete `[username].webp` from `site/static/screenshots/`.
+   - **Update a profile:** Move the entry line under the new category header while maintaining alphabetical order. To update the website preview, delete `[username].webp` from `site/src/lib/screenshots/`.
      ```diff
        ### Dynamic
 
