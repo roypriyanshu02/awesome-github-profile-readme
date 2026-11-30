@@ -1,8 +1,8 @@
 <script>
 	import '../app.css';
-	import Header from '$lib/components/Header.svelte';
-	import BackToTop from '$lib/components/BackToTop.svelte';
-	import Footer from '$lib/components/Footer.svelte';
+	import Header from '#lib/components/Header.svelte';
+	import BackToTop from '#lib/components/BackToTop.svelte';
+	import Footer from '#lib/components/Footer.svelte';
 
 	export let data;
 </script>
