@@ -51,6 +51,8 @@ export const parseMarkdownHeader = (headerText?: string): MarkdownHeaderInfo => 
 		} else if (
 			trimmed &&
 			!trimmed.startsWith('<') &&
+			!trimmed.includes('<a ') &&
+			!trimmed.includes('<img ') &&
 			!trimmed.startsWith('---') &&
 			!trimmed.startsWith('[!') &&
 			!trimmed.startsWith('!') &&
