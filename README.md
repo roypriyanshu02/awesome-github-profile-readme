@@ -129,6 +129,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [EsratMaria](https://github.com/EsratMaria)
 - [evaristocuesta](https://github.com/evaristocuesta)
 - [fadyehabamer](https://github.com/fadyehabamer)
+- [FANGxPC](https://github.com/FANGxPC)
 - [frozrt](https://github.com/frozrt)
 - [Furkan-Gulsen](https://github.com/Furkan-Gulsen)
 - [gabriel-arrvda](https://github.com/gabriel-arrvda)
@@ -322,6 +323,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [ari-hacks](https://github.com/ari-hacks)
 - [BrunnerLivio](https://github.com/BrunnerLivio)
 - [darshan-jain](https://github.com/darshan-jain)
+- [FANGxPC](https://github.com/FANGxPC)
 - [fnky](https://github.com/fnky)
 - [l41n-pr0t0](https://github.com/l41n-pr0t0)
 - [lowlighter](https://github.com/lowlighter)
@@ -412,6 +414,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [dayyass](https://github.com/dayyass)
 - [dereknguyen269](https://github.com/dereknguyen269)
 - [f](https://github.com/f)
+- [FANGxPC](https://github.com/FANGxPC)
 - [filiptronicek](https://github.com/filiptronicek)
 - [garimasingh128](https://github.com/garimasingh128)
 - [gautamkrishnar](https://github.com/gautamkrishnar)
@@ -434,6 +437,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [codestackr](https://github.com/codestackr)
 - [craig-o-curtis](https://github.com/craig-o-curtis)
 - [cxyfreedom](https://github.com/cxyfreedom)
+- [FANGxPC](https://github.com/FANGxPC)
 - [imskr](https://github.com/imskr)
 - [jgphilpott](https://github.com/jgphilpott)
 - [kittinan](https://github.com/kittinan)
@@ -503,6 +507,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 
 ### Innovative
 
+- [FANGxPC](https://github.com/FANGxPC)
 - [HwangTaehyun](https://github.com/HwangTaehyun)
 - [ileriayo](https://github.com/ileriayo)
 - [JessicaLim8](https://github.com/JessicaLim8)
