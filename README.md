@@ -579,6 +579,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [Stard](https://stard.armanckeser.com/compose) - Profile README cards from your GitHub stars: top four repos, short reviews, Lists, and a GitHub Wrapped card of your year in stars.
 - [Streak stats](https://streak-stats.demolab.com/demo/) - Display total contributions and contribution streaks on your profile README.
 - [SVG icons](https://simpleicons.org/) - Over 2,400 free SVG icons of popular brands.
+- [2026 Dev Wrapped](https://xbtsc.com/tools/dev-wrapped?utm_source=github_awesome&utm_medium=list&utm_campaign=dev-wrapped) - Zero-login Bloomberg-terminal-style GitHub year-in-code card with live 12-month K-line chart, shareable interactive link, and README Markdown/SVG export (by suyue lab).
 
 ## Featured Projects
 
