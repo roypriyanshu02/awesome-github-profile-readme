@@ -569,9 +569,11 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [gh-stats](https://gh-stats.com/) - Dynamically generated profile stats cards and widgets for your README.
 - [GitHub profile readme generator](https://gprm.itsvg.in/) - Generates a GitHub profile README.
 - [GitHub profile readme generator](https://rahuldkjain.github.io/gh-profile-readme-generator/) - Generates a profile README in minutes.
+- [GitHub Readme Chinese Zodiac](https://github.com/seuthootDev/github-readme-chinese-zodiac) - Asian zodiac (十二生肖) SVG profile cards and pinned Gists generated from your GitHub activity. [Website](https://github-readme-chinese-zodiac.vercel.app)
 - [GitHub readme generator](https://readme.so/) - Simple editor to customize sections for your README.
 - [GitHub README Insight Terminal ASCII](https://github.com/seuthootDev/github-readme-insight-terminal-ascii) - Terminal-style ASCII SVG cards generated from your GitHub profile and contribution data.
 - [Github Readme stats](https://github.com/anuraghazra/github-readme-stats) - Dynamically generated stats for your GitHub README.
+- [GitHub Readme Zodiac](https://github.com/seuthootDev/github-readme-zodiac) - Western zodiac SVG profile cards with a daily forecast and a two-developer compatibility card, generated from your GitHub activity. [Website](https://github-readme-zodiac.vercel.app)
 - [GitHub stat trophies](https://github.com/ryo-ma/github-profile-trophy) - Add dynamically generated GitHub Stat Trophies.
 - [GitHub Stats Card](https://github.com/astra-intelligence/github-stats-card) - Dynamically generated stats cards for your GitHub README, showcasing contributions, streaks, and language stats. [Website](https://astra-intelligence.github.io/github-stats-card/).
 - [GitHubCard](https://githubcard.com/) - Drag-and-drop designer for GitHub profile cards with live stats, streak and language widgets; embed as SVG or export PNG.
@@ -584,6 +586,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [Stard](https://stard.armanckeser.com/compose) - Profile README cards from your GitHub stars: top four repos, short reviews, Lists, and a GitHub Wrapped card of your year in stars.
 - [Streak stats](https://streak-stats.demolab.com/demo/) - Display total contributions and contribution streaks on your profile README.
 - [SVG icons](https://simpleicons.org/) - Over 2,400 free SVG icons of popular brands.
+- [terminal-shields](https://github.com/seuthootDev/terminal-shields) - Terminal-style alternative to Shields.io: static and live (GitHub, npm, PyPI and more) SVG badges for your README. [Website](https://terminal-shields.vercel.app)
 - [2026 Dev Wrapped](https://xbtsc.com/tools/dev-wrapped?utm_source=github_awesome&utm_medium=list&utm_campaign=dev-wrapped) - Zero-login Bloomberg-terminal-style GitHub year-in-code card with live 12-month K-line chart, shareable interactive link, and README Markdown/SVG export (by suyue lab).
 
 ## Featured Projects
