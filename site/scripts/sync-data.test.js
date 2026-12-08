@@ -1,6 +1,11 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseReadmeMarkdown } from './sync-data.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 describe('parseReadmeMarkdown', () => {
 	it('parses categories, profiles, and sections', () => {
@@ -37,5 +42,11 @@ describe('parseReadmeMarkdown', () => {
 		].join('\n');
 
 		assert.throws(() => parseReadmeMarkdown(md), /Duplicate profile/);
+	});
+
+	it('parses root README.md without duplicate profiles', () => {
+		const readme = readFileSync(resolve(__dirname, '..', '..', 'README.md'), 'utf8');
+		const { profilesList } = parseReadmeMarkdown(readme);
+		assert.ok(profilesList.length > 0);
 	});
 });
