@@ -6379,6 +6379,20 @@
 								}
 							}
 						]
+					},
+					{
+						"children": [
+							{
+								"children": [
+									{
+										"value": "smresponsibilities"
+									}
+								],
+								"props": {
+									"href": "https://github.com/smresponsibilities"
+								}
+							}
+						]
 					}
 				]
 			},
@@ -6759,7 +6773,7 @@
 		"contribute": "Contributions are welcome! Read the [Contributing Guide](CONTRIBUTING.md) to get started.",
 		"license": "This project is dual-licensed under the following terms:\n- **Source Code:** [MIT License](https://opensource.org/licenses/MIT)\n- **Documentation & Data:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)\nSee [LICENSE](LICENSE) for details."
 	},
-	"lastModified": 1796868058878,
+	"lastModified": 1796948884661,
 	"starsMap": {
 		"aakarsh-b": 0,
 		"abhishek-choudharys": 0,
@@ -7205,6 +7219,7 @@
 		"ashzaeen": 0,
 		"coordinate-cat": 0,
 		"denvercoder1": 0,
+		"smresponsibilities": 0,
 		"akasrai": 0,
 		"alwinw": 0,
 		"anuraghazra": 0,
@@ -7235,6 +7250,6 @@
 		"stars": 200,
 		"open_issues": 0,
 		"open_prs": 0,
-		"forks": 47
+		"forks": 48
 	}
 }
