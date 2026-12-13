@@ -447,6 +447,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [RaoHai](https://github.com/RaoHai)
 - [simonw](https://github.com/simonw)
 - [thmsgbrt](https://github.com/thmsgbrt)
+- [zevarix](https://github.com/zevarix)
 - [Zheeeng](https://github.com/Zheeeng)
 
 ### Fancy Fonts
