@@ -546,6 +546,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [monkindey](https://github.com/monkindey)
 - [nachoverdon](https://github.com/nachoverdon)
 - [okankocyigit](https://github.com/okankocyigit)
+- [PerrinYong](https://github.com/PerrinYong)
 - [peterthehan](https://github.com/peterthehan)
 - [pr2tik1](https://github.com/pr2tik1)
 - [Rishit-dagli](https://github.com/Rishit-dagli)
