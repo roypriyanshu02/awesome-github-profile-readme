@@ -6722,6 +6722,20 @@
 							{
 								"children": [
 									{
+										"value": "PerrinYong"
+									}
+								],
+								"props": {
+									"href": "https://github.com/PerrinYong"
+								}
+							}
+						]
+					},
+					{
+						"children": [
+							{
+								"children": [
+									{
 										"value": "peterthehan"
 									}
 								],
@@ -6801,7 +6815,7 @@
 		"contribute": "Contributions are welcome! Read the [Contributing Guide](CONTRIBUTING.md) to get started.",
 		"license": "This project is dual-licensed under the following terms:\n- **Source Code:** [MIT License](https://opensource.org/licenses/MIT)\n- **Documentation & Data:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)\nSee [LICENSE](LICENSE) for details."
 	},
-	"lastModified": 1797333679157,
+	"lastModified": 1797470720463,
 	"starsMap": {
 		"aakarsh-b": 0,
 		"abhishek-choudharys": 0,
@@ -7270,6 +7284,7 @@
 		"monkindey": 0,
 		"nachoverdon": 0,
 		"okankocyigit": 0,
+		"perrinyong": 0,
 		"peterthehan": 0,
 		"pr2tik1": 0,
 		"rishit-dagli": 0,
