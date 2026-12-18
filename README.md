@@ -481,6 +481,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [JonathanGin52](https://github.com/JonathanGin52)
 - [luizakuze](https://github.com/luizakuze)
 - [marcizhu](https://github.com/marcizhu)
+- [memuna-javedd](https://github.com/memuna-javedd)
 - [natainditama](https://github.com/natainditama)
 - [natemoo-re](https://github.com/natemoo-re)
 - [onimur](https://github.com/onimur)
