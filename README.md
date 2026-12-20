@@ -591,6 +591,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [SVG icons](https://simpleicons.org/) - Over 2,400 free SVG icons of popular brands.
 - [T180 GitGalaxy](https://github.com/TPECKA180/T180-GitGalaxy) - Generate animated SVG galaxies from GitHub repositories, releases and commits using GitHub Actions. Six themes, free and open-source. [Website](https://tpecka180.github.io/T180-GitGalaxy/).
 - [terminal-shields](https://github.com/seuthootDev/terminal-shields) - Terminal-style alternative to Shields.io: static and live (GitHub, npm, PyPI and more) SVG badges for your README. [Website](https://terminal-shields.vercel.app)
+- [Tianji Ziwei Daily Pillar](https://github.com/xuejinwei97/tianji-ziwei-skill) - Live daily SVG badge displaying the deterministic Chinese Sexagenary Cycle (Heavenly Stem & Earthly Branch) pillar, solar term, and Five Element in dark/light themes and `en`/`zh-cn`/`zh-tw` locales; zero API key or setup required. [Embed Generator](https://tianji-ziwei-a26.pages.dev/embed/).
 - [2026 Dev Wrapped](https://xbtsc.com/tools/dev-wrapped?utm_source=github_awesome&utm_medium=list&utm_campaign=dev-wrapped) - Zero-login Bloomberg-terminal-style GitHub year-in-code card with live 12-month K-line chart, shareable interactive link, and README Markdown/SVG export (by suyue lab).
 
 ## Featured Projects
