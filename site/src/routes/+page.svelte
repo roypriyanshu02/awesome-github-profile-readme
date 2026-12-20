@@ -1,5 +1,6 @@
 <script>
 	import { onMount, tick } from 'svelte';
+	import { asset } from '$app/paths';
 	import { scale } from 'svelte/transition';
 	import { flip } from 'svelte/animate';
 	import { quintOut } from 'svelte/easing';
@@ -54,14 +55,8 @@
 		? marked.parse(data.readmeContent.license)
 		: '';
 
-	const screenshots = import.meta.glob('/src/lib/screenshots/*.webp', {
-		eager: true,
-		import: 'default'
-	});
-	const getScreenshotUrl = (username) => {
-		const key = `/src/lib/screenshots/${username.toLowerCase()}.webp`;
-		return screenshots[key] || '';
-	};
+	const getScreenshotUrl = (username) =>
+		asset(`/screenshots/${username.toLowerCase()}.webp`);
 
 	const PAGE_SIZE = 36;
 	let selectedCategory = 'All';
