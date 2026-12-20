@@ -578,6 +578,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [GitHub Readme Zodiac](https://github.com/seuthootDev/github-readme-zodiac) - Western zodiac SVG profile cards with a daily forecast and a two-developer compatibility card, generated from your GitHub activity. [Website](https://github-readme-zodiac.vercel.app)
 - [GitHub stat trophies](https://github.com/ryo-ma/github-profile-trophy) - Add dynamically generated GitHub Stat Trophies.
 - [GitHub Stats Card](https://github.com/astra-intelligence/github-stats-card) - Dynamically generated stats cards for your GitHub README, showcasing contributions, streaks, and language stats. [Website](https://astra-intelligence.github.io/github-stats-card/).
+- [GitHub Widgets Community](https://github.com/mrcandev/github-widgets-community) - Preview streaks, language charts and repository cards in 30 languages. Copy the Markdown or generate SVGs with GitHub Actions. [Editor](https://widgets.mrcan.dev/).
 - [GitHubCard](https://githubcard.com/) - Drag-and-drop designer for GitHub profile cards with live stats, streak and language widgets; embed as SVG or export PNG.
 - [GitShine](https://gitshine.com/readme-stats) - Animated stats card for your profile README in one Markdown line, plus a README generator, widgets and a GitHub Wrapped for any username. No sign-up.
 - [Glancecard](https://github.com/gfazioli/glancecard) - GitHub Action that renders SVG cards of your profile and repositories once a day inside your own repo, with no server or third-party service.
