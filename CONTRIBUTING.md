@@ -14,7 +14,7 @@ Thank you for helping out! Whether you are submitting a profile, fixing a bug, o
 
 ## Pull request guidelines
 
-Profile pull requests that follow these guidelines pass automated validation and merge automatically through GitHub Actions.
+Profile pull requests that follow these guidelines pass automated validation checks in GitHub Actions (linting, type/Svelte checks, unit tests, and build validation) before maintainer review and merge.
 
 ### Profile entries (Add, Remove, Update)
 
@@ -36,7 +36,7 @@ Profile pull requests that follow these guidelines pass automated validation and
      - - [aveek-saha](https://github.com/aveek-saha)
        - [caneco](https://github.com/caneco)
      ```
-   - **Update a profile:** Move the entry line under the new category header while maintaining alphabetical order. To update the website preview, delete `[username].webp` from `site/src/lib/screenshots/`.
+   - **Update a profile:** Move the entry line under the new category header while maintaining alphabetical order. To update the website preview, delete `[username].webp` from `site/static/screenshots/`.
      ```diff
        ### Dynamic
 
