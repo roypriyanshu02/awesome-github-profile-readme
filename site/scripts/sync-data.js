@@ -9,7 +9,7 @@ import puppeteer from 'puppeteer';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const readmePath = resolve(__dirname, '..', '..', 'README.md');
-const screenshotsDir = resolve(__dirname, '..', 'src', 'lib', 'screenshots');
+const screenshotsDir = resolve(__dirname, '..', 'static', 'screenshots');
 const staticDir = resolve(__dirname, '..', 'static');
 
 if (process.platform === 'linux') {
@@ -220,13 +220,46 @@ async function checkIsAnimated(profile) {
 	return false;
 }
 
-/** Batch fetch profile repo stars via GitHub GraphQL API */
-async function fetchProfileStarsGraphQL(profilesList) {
-	const starsMap = {};
-	if (!process.env.GITHUB_TOKEN || profilesList.length === 0) return starsMap;
+/** Fetch a single profile repo star count via GitHub REST API (fallback when GraphQL fails) */
+async function fetchProfileStarsREST(profiles, { fetchImpl, headers, concurrency }) {
+	const results = {};
+	await mapConcurrent(profiles, concurrency, async (user) => {
+		try {
+			const res = await fetchImpl(
+				`https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(user)}`,
+				{ headers: { ...headers, Accept: 'application/vnd.github+json' } }
+			);
+			if (res && res.ok) {
+				const data = await res.json();
+				if (typeof data?.stargazers_count === 'number') {
+					results[user] = data.stargazers_count;
+				}
+			}
+		} catch {
+			// Ignore per-user REST fallback failures
+		}
+	});
+	return results;
+}
 
-	const headers = { ...getGitHubHeaders(), 'Content-Type': 'application/json' };
-	const chunkSize = 50;
+/** Batch fetch profile repo stars via GitHub GraphQL API with REST fallback and error logging */
+export async function fetchProfileStarsGraphQL(profilesList, options = {}) {
+	const {
+		existingStars = {},
+		fetchImpl = fetch,
+		token = process.env.GITHUB_TOKEN,
+		chunkSize = 50
+	} = options;
+	const starsMap = {};
+	if (!token || profilesList.length === 0) return starsMap;
+
+	const headers = {
+		'User-Agent': 'awesome-github-profile-readme',
+		Authorization: `Bearer ${token}`,
+		'Content-Type': 'application/json'
+	};
+	const fallbackUsers = [];
+	const loggedErrors = new Set();
 
 	for (let i = 0; i < profilesList.length; i += chunkSize) {
 		const chunk = profilesList.slice(i, i + chunkSize);
@@ -234,35 +267,86 @@ async function fetchProfileStarsGraphQL(profilesList) {
 			.map((user, idx) => {
 				const alias = `user_${idx}`;
 				const safeUser = JSON.stringify(user);
-				return `${alias}: repository(owner: ${safeUser}, name: ${safeUser}) { stargazers { totalCount } }`;
+				return `${alias}: repository(owner: ${safeUser}, name: ${safeUser}) { stargazerCount }`;
 			})
 			.join('\n');
 
 		try {
-			const res = await fetchWithRetry(
-				'https://api.github.com/graphql',
-				{
-					method: 'POST',
-					headers,
-					body: JSON.stringify({ query: `query {\n${queries}\n}` })
-				},
-				1,
-				500
-			);
+			const res = await fetchImpl('https://api.github.com/graphql', {
+				method: 'POST',
+				headers,
+				body: JSON.stringify({ query: `query {\n${queries}\n}` })
+			});
 
-			if (res && res.ok) {
-				const json = await res.json();
-				if (json.data) {
-					chunk.forEach((user, idx) => {
-						const repo = json.data[`user_${idx}`];
-						starsMap[user] = repo?.stargazers?.totalCount ?? 0;
-					});
+			if (!res || !res.ok) {
+				const status = res ? res.status : 'no response';
+				const body = res ? await res.text().catch(() => '') : '';
+				log('warn', `GraphQL star batch HTTP ${status} for chunk ${i}: ${body.slice(0, 200)}`);
+				fallbackUsers.push(...chunk);
+				continue;
+			}
+
+			const json = await res.json();
+			const errors = Array.isArray(json.errors) ? json.errors : [];
+			const hasForbidden = errors.some((e) => e?.type === 'FORBIDDEN');
+			if (errors.length > 0) {
+				for (const err of errors.slice(0, 3)) {
+					const key = `${err?.type || 'ERROR'}:${err?.message || 'unknown'}`;
+					if (!loggedErrors.has(key) && loggedErrors.size < 5) {
+						loggedErrors.add(key);
+						log('warn', `GraphQL star error (${err?.type || 'ERROR'}): ${err?.message || 'unknown'}`);
+					}
 				}
 			}
+
+			if (!json.data) {
+				fallbackUsers.push(...chunk);
+				continue;
+			}
+
+			chunk.forEach((user, idx) => {
+				const repo = json.data[`user_${idx}`];
+				if (repo && typeof repo.stargazerCount === 'number') {
+					starsMap[user] = repo.stargazerCount;
+				} else if (hasForbidden) {
+					fallbackUsers.push(user);
+				} else if (typeof existingStars[user] === 'number' && existingStars[user] > 0) {
+					starsMap[user] = existingStars[user];
+				} else {
+					starsMap[user] = 0;
+				}
+			});
 		} catch (err) {
 			log('warn', `GraphQL star batch fetch failed for chunk ${i}: ${err.message}`);
+			fallbackUsers.push(...chunk);
 		}
 	}
+
+	if (fallbackUsers.length > 0) {
+		const uniqueFallback = [...new Set(fallbackUsers)];
+		log('info', `Falling back to REST API for ${uniqueFallback.length} profile star counts...`);
+		const restHeaders = {
+			'User-Agent': 'awesome-github-profile-readme',
+			Authorization: `Bearer ${token}`
+		};
+		const restStars = await fetchProfileStarsREST(uniqueFallback, {
+			fetchImpl,
+			headers: restHeaders,
+			concurrency: 10
+		});
+		for (const user of uniqueFallback) {
+			if (typeof restStars[user] === 'number') {
+				starsMap[user] = restStars[user];
+			} else if (typeof existingStars[user] === 'number' && existingStars[user] > 0) {
+				starsMap[user] = existingStars[user];
+			} else {
+				starsMap[user] = 0;
+			}
+		}
+	}
+
+	const nonzero = Object.values(starsMap).filter((v) => v > 0).length;
+	log('info', `Fetched star counts: ${nonzero}/${Object.keys(starsMap).length} nonzero`);
 	return starsMap;
 }
 
@@ -357,12 +441,9 @@ async function captureScreenshot(path, userName, isAnimated = false, browserInst
 				withoutEnlargement: true
 			})
 			.webp({
-				quality: isAnimated ? 85 : 65,
+				quality: isAnimated ? 75 : 70,
 				effort: 6,
-				nearLossless: true,
-				alphaQuality: 80,
 				smartSubsample: true,
-				reductionEffort: 6,
 				animated: isAnimated
 			})
 			.toFile(`${path}/${userName}.webp`);
@@ -599,7 +680,7 @@ async function syncScreenshots(profilesList, forceRebuild = false) {
 	}
 
 	log('info', `Fetching star counts for ${profilesList.length} profiles via GraphQL API...`);
-	const freshStars = await fetchProfileStarsGraphQL(profilesList);
+	const freshStars = await fetchProfileStarsGraphQL(profilesList, { existingStars });
 	Object.assign(existingStars, freshStars);
 
 	const prunedStars = {};
