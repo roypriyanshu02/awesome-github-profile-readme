@@ -588,6 +588,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [Markdown badges](https://ileriayo.github.io/markdown-badges/) - Add badges to your profile and project READMEs.
 - [Markdown cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) - A quick reference markdown cheatsheet.
 - [Markdown editor](https://dillinger.io/) - Live online markdown editor.
+- [Pixel Sprig](https://github.com/ariel-hi/pixel-sprig) - Draw a pixel art divider or copy the Markdown for one of 24 static SVGs. [Editor](https://copysprig.com/pixel-divider/#line=cat-sea-one).
 - [Readme typing animation](https://readme-typing-svg.demolab.com/demo/) - SVG widget that simulates typing and deleting text.
 - [Readme X Cards](https://github.com/seuthootDev/readme-x-cards) - X (Twitter) profile, latest post and multi-post cards for your README, with six themes and light/dark mode. [Website](https://readme-x-cards.vercel.app).
 - [Seoul Postcards](https://github.com/WEB-0/seoul-postcards) - A GitHub Action that turns a year of contributions into a lantern calendar beneath a pixel-art Seoul skyline. Pick a neighborhood or rotate through five scenes daily.
