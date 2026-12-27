@@ -571,6 +571,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [Badges](https://shields.io/) - Customizable badges and labels for GitHub profiles and project READMEs.
 - [Galactic Profile](https://github.com/adityavdn/galactic-profile) - Sci-fi profile README template with a contribution city, hyperspace hero, stats and activity cards, all animated SVGs rebuilt daily by GitHub Actions.
 - [gh-stats](https://gh-stats.com/) - Dynamically generated profile stats cards and widgets for your README.
+- [Git by Rail](https://github.com/kkm6744/git-by-rail) - Turn 52 weeks of contributions into an animated SVG train, with one window per day. [Editor](https://kkm6744.github.io/git-by-rail/?theme=aurora&strip=1).
 - [GitHub profile readme generator](https://gprm.itsvg.in/) - Generates a GitHub profile README.
 - [GitHub profile readme generator](https://rahuldkjain.github.io/gh-profile-readme-generator/) - Generates a profile README in minutes.
 - [GitHub Readme Chinese Zodiac](https://github.com/seuthootDev/github-readme-chinese-zodiac) - Asian zodiac (十二生肖) SVG profile cards and pinned Gists generated from your GitHub activity. [Website](https://github-readme-chinese-zodiac.vercel.app)
