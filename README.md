@@ -570,6 +570,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 
 - [AutoHorse](https://github.com/autohorsetoplab/autohorse) - Edge-cached Swiss spec-sheet GitHub profile and repository SVG cards in 4 themes (Paper, Dark, Blueprint, Terminal) with drop-in github-readme-stats URL compatibility and zero rate limits. [Website](https://autohorse.top/en/guides/github-readme-stats-alternative).
 - [Badges](https://shields.io/) - Customizable badges and labels for GitHub profiles and project READMEs.
+- [Commit Coast](https://github.com/zichen0116/commit-coast) - Draw a coastal railway from a GitHub calendar or local Git dates. Weekly totals shape the skyline above a daily heatmap. [Export SVG, GIF or PNG](https://zichen0116.github.io/commit-coast/).
 - [Framecrumb](https://github.com/mokeleke/framecrumb) - Turns screenshots or a recording into an animated SVG for a project showcase. The same file can show a still for readers who prefer reduced motion.
 - [Galactic Profile](https://github.com/adityavdn/galactic-profile) - Sci-fi profile README template with a contribution city, hyperspace hero, stats and activity cards, all animated SVGs rebuilt daily by GitHub Actions.
 - [gh-stats](https://gh-stats.com/) - Dynamically generated profile stats cards and widgets for your README.
