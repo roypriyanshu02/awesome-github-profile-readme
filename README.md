@@ -593,6 +593,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [Markdown badges](https://ileriayo.github.io/markdown-badges/) - Add badges to your profile and project READMEs.
 - [Markdown cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) - A quick reference markdown cheatsheet.
 - [Markdown editor](https://dillinger.io/) - Live online markdown editor.
+- [Orbitdeck](https://github.com/will21133/orbitdeck) - GitHub Action that draws your account as a moving star system once a day: projects are planets, the latest activity is ships. [Compare two accounts](https://will21133.github.io/orbitdeck/play/?github=torvalds&vs=gvanrossum) in the browser.
 - [Pixel Sprig](https://github.com/ariel-hi/pixel-sprig) - Draw a pixel art divider or copy the Markdown for one of 24 static SVGs. [Editor](https://copysprig.com/pixel-divider/#line=cat-sea-one).
 - [questlog](https://github.com/BaranDev/questlog-github-stats) - Pixel art cards of your GitHub stats, top languages and streak, in 16 scenes where the campfire grows with your streak. [Website](https://questlog.cc).
 - [Readme typing animation](https://readme-typing-svg.demolab.com/demo/) - SVG widget that simulates typing and deleting text.
