@@ -422,6 +422,7 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [KiSobral](https://github.com/KiSobral)
 - [lauragift21](https://github.com/lauragift21)
 - [maximousblk](https://github.com/maximousblk)
+- [mudiadamz](https://github.com/mudiadamz)
 - [roaldnefs](https://github.com/roaldnefs)
 - [saviomartin](https://github.com/saviomartin)
 - [seanpm2001](https://github.com/seanpm2001)
