@@ -136,8 +136,6 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [gabrielmxavier](https://github.com/gabrielmxavier)
 - [gazf](https://github.com/gazf)
 - [GoogolDKhan](https://github.com/GoogolDKhan)
-- [guilyx](https://github.com/guilyx)
-- [gustavosoriano](https://github.com/gustavosoriano)
 - [hanshulll](https://github.com/hanshulll)
 - [hashfx](https://github.com/hashfx)
 - [Hemraj183](https://github.com/Hemraj183)
@@ -185,7 +183,6 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [Magrelaio](https://github.com/Magrelaio)
 - [MahmoudMiehob](https://github.com/MahmoudMiehob)
 - [manigandand](https://github.com/manigandand)
-- [manumanoj0010](https://github.com/manumanoj0010)
 - [mark123jesper](https://github.com/mark123jesper)
 - [MartinHeinz](https://github.com/MartinHeinz)
 - [Matteas-Eden](https://github.com/Matteas-Eden)
@@ -226,7 +223,6 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [Ojaswi2000](https://github.com/Ojaswi2000)
 - [OKTAYKIR](https://github.com/OKTAYKIR)
 - [omidnikrah](https://github.com/omidnikrah)
-- [onemohrtime](https://github.com/onemohrtime)
 - [ovflowd](https://github.com/ovflowd)
 - [pavstar619](https://github.com/pavstar619)
 - [phanison898](https://github.com/phanison898)
@@ -314,7 +310,6 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [zephyrus21](https://github.com/zephyrus21)
 - [zmcx16](https://github.com/zmcx16)
 - [zumrudu-anka](https://github.com/zumrudu-anka)
-- [zzetao](https://github.com/zzetao)
 
 ### Animation
 
@@ -434,7 +429,6 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [Aveek-Saha](https://github.com/Aveek-Saha)
 - [blackcater](https://github.com/blackcater)
 - [codestackr](https://github.com/codestackr)
-- [connabyss](https://github.com/connabyss)
 - [craig-o-curtis](https://github.com/craig-o-curtis)
 - [cxyfreedom](https://github.com/cxyfreedom)
 - [imskr](https://github.com/imskr)
@@ -516,7 +510,6 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [liununu](https://github.com/liununu)
 - [rafnixg](https://github.com/rafnixg)
 - [raklaptudirm](https://github.com/raklaptudirm)
-- [saadeghi](https://github.com/saadeghi)
 - [samujjwaal](https://github.com/samujjwaal)
 - [WaylonWalker](https://github.com/WaylonWalker)
 
@@ -552,7 +545,6 @@ It acts as an actively maintained alternative to older lists like [abhisheknaiid
 - [nachoverdon](https://github.com/nachoverdon)
 - [okankocyigit](https://github.com/okankocyigit)
 - [PerrinYong](https://github.com/PerrinYong)
-- [peterthehan](https://github.com/peterthehan)
 - [pr2tik1](https://github.com/pr2tik1)
 - [Rishit-dagli](https://github.com/Rishit-dagli)
 - [ShaanCoding](https://github.com/ShaanCoding)
